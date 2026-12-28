@@ -1,5 +1,20 @@
-# Object file
-*.o
+# File yang dibuat saat website berjalan
+/uploads/*
+!/uploads/.htaccess
+!/uploads/index.html
+/storage/logs/*
+/storage/sessions/*
+!/storage/logs/index.html
+!/storage/sessions/index.html
 
-# Ada Library Information
-*.ali
+# Kredensial lokal / hosting
+/config/config.local.php
+.env
+
+# Cadangan database, arsip, dan file sistem
+*.bak
+*.zip
+/database/*.backup.sql
+*.log
+.DS_Store
+Thumbs.db
