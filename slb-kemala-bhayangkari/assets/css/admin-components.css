@@ -1,0 +1,422 @@
+/* ==========================================================================
+   SLB Kemala Bhayangkari — gaya portal admin & halaman login
+   (dimuat setelah main.css)
+   ========================================================================== */
+
+body.is-admin .main {
+  padding-bottom: 96px;
+}
+
+/* ---------- Tab navigasi admin ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 20px;
+  border: 1.5px solid var(--blue);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--navy);
+  background: transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.tab:hover {
+  background: #e3efff;
+}
+.tab[aria-current="page"] {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- Bilah "perubahan belum dipublikasikan" ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 50px;
+  margin: 0 0 20px;
+  padding: 6px 12px 6px 28px;
+  border-radius: 999px;
+  background: var(--butter);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--navy);
+  animation: bar-in 0.35s ease both;
+}
+.bar .btn {
+  min-height: 38px;
+  padding: 0 24px;
+}
+@keyframes bar-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Panel putih ---------- */
+.panel {
+  padding: 20px 24px;
+  border-radius: var(--r-card);
+  background: #fff;
+}
+.panel + .panel {
+  margin-top: 28px;
+}
+.panel--rows {
+  padding: 11px 24px 0;
+}
+.panel__title {
+  margin-bottom: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy);
+}
+.panel--form {
+  padding: 22px 24px 26px;
+}
+
+/* ---------- Daftar data ---------- */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 11px 0;
+}
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+.row__tile {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--tone-bg);
+  color: var(--tone-ink);
+}
+.row__tile .ico {
+  width: 20px;
+  height: 20px;
+}
+.row__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.row__body {
+  flex: 1;
+  min-width: 0;
+}
+.row__title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+.row__desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.row__actions {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+.row__actions .btn {
+  min-width: 70px;
+}
+.row__actions .btn--danger {
+  min-width: 120px;
+}
+.row__actions .btn--danger.is-confirm {
+  background: #fdecea;
+}
+.row.is-editing {
+  background: linear-gradient(90deg, #f1f7ff, transparent 70%);
+  margin-inline: -24px;
+  padding-inline: 24px;
+  border-radius: 14px;
+}
+.row.is-leaving {
+  opacity: 0;
+  transform: translateX(14px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.rows__empty {
+  padding: 26px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* ---------- Formulir ---------- */
+.field {
+  display: block;
+  margin: 0 0 14px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.field__label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.input,
+.textarea {
+  display: block;
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--field);
+  border-radius: 12px;
+  background: #fff;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--navy);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.textarea {
+  height: auto;
+  min-height: 86px;
+  padding: 11px 14px;
+  resize: vertical;
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: #66758f;
+  opacity: 1;
+}
+.input:hover,
+.textarea:hover {
+  border-color: #6f88ad;
+}
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 123, 229, 0.22);
+}
+.field.has-error .input,
+.field.has-error .textarea {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(216, 80, 74, 0.14);
+}
+.field__error {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--red);
+}
+.field__hint {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.form-actions .btn {
+  min-height: 42px;
+  padding: 0 34px;
+}
+.form-actions .btn--ghost {
+  border-color: var(--field);
+  color: var(--navy);
+}
+.form-actions .btn--ghost:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+/* input file bergaya */
+.file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 42px;
+  padding: 4px 10px;
+  border: 1px solid var(--field);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.file:hover {
+  border-color: #6f88ad;
+}
+.file:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 123, 229, 0.22);
+}
+.file input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.file__btn {
+  flex: none;
+  pointer-events: none;
+}
+.file__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.file__thumb {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  pointer-events: none;
+}
+.file__clear {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  min-height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fdecea;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+}
+.file__clear:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+/* kotak centang */
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+}
+.check input {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--field);
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.check input::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+.check input:checked {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.check input:checked::before {
+  transform: rotate(-45deg) scale(1);
+}
+.check input:focus-visible {
+  outline: 3px solid rgba(47, 123, 229, 0.4);
+  outline-offset: 2px;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(92vw, 540px);
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--navy);
+  box-shadow: 0 14px 34px rgba(11, 42, 91, 0.32);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 18px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.is-show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.toast.is-error {
+  background: #8f2620;
+}
+.toast a {
+  flex: none;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+

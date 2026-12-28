@@ -1,0 +1,91 @@
+/* ---------- Statistik sekolah (admin) ---------- */
+.stat-intro {
+  margin: -4px 0 16px;
+}
+.stat-edit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.stat-edit__card {
+  margin: 0;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--tone-bg);
+}
+.stat-edit__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.stat-edit__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tone-ink);
+}
+.stat-edit__icon .ico {
+  width: 22px;
+  height: 22px;
+}
+.stat-edit__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--navy);
+}
+.stat-edit__sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stepper__btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  font-family: var(--font);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.stepper__btn:hover {
+  background: var(--navy);
+  color: #fff;
+}
+.stepper__btn:focus-visible {
+  outline: 3px solid rgba(47, 123, 229, 0.5);
+  outline-offset: 2px;
+}
+.stepper__input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+.field.has-error .stepper__input {
+  border-color: var(--red);
+}

@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ocean) 0%, var(--ocean-2) 100%);
+}
+.hero__inner {
+  position: relative;
+  z-index: 2;
+}
+.hero__eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--gold);
+}
+.hero__title {
+  margin-top: 4px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+  letter-spacing: -0.005em;
+}
+.hero__title .accent {
+  color: var(--gold);
+}
+.hero__lead {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #fff;
+}
+.hero__wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 44px;
+  z-index: 1;
+}
+.hero__wave path {
+  fill: var(--page);
+}
+
+/* hero halaman dalam */
+.hero--page {
+  padding: 126px 0 54px;
+}
+.hero--page .hero__title {
+  margin-top: 9px;
+}
+.hero--page .hero__inner {
+  padding-right: 150px;
+}
+.hero__kids {
+  position: absolute;
+  z-index: 2;
+  right: max(var(--gutter), calc(50% - 574px + 36px));
+  bottom: 18px;
+  width: 132px;
+  height: auto;
+}
+
+/* hero beranda */
+.hero--home {
+  padding: 146px 0 80px;
+  min-height: 489px;
+}
+/* Background foto gedung khusus halaman beranda */
+.hero--home {
+  isolation: isolate;
+  background: transparent;
+}
+
+/* Background khusus halaman beranda */
+.hero--home {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 28, 65, 0.72) 0%,
+      rgba(0, 35, 75, 0.45) 42%,
+      rgba(0, 35, 75, 0.08) 100%
+    ),
+    url("../img/gedung-sekolah.webp");
+
+  background-size: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+}
+.hero--home .hero__eyebrow {
+  margin-bottom: 0;
+}
+.hero--home .hero__title {
+  margin-top: 4px;
+  font-size: 40px;
+  line-height: 1.28;
+}
+.hero--home .hero__lead {
+  margin-top: 7px;
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.hero--home .btn {
+  margin-top: 36px;
+}
+.hero__copy {
+  position: relative;
+  z-index: 3;
+  max-width: 540px;
+  margin-left: 3px;
+}
+/* ilustrasi menempel ke dasar hero (bukan ke kolom teks) dan mengikuti tengah kontainer */
+.hero__art {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% + 86px);
+  bottom: 34px;
+  width: min(557px, 52vw);
+}
+.hero__art img {
+  width: 100%;
+  height: auto;
+}
+
+/* ornamen: bintang & pesawat kertas */
+.deco {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  fill: currentColor;
+}
+.deco--gold { color: var(--gold); }
+.deco--white { color: #fff; }
+.deco--outline {
+  color: var(--blue);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.deco--plane {
+  width: 58px;
+  height: auto;
+}
+.hero .deco--star-a { left: 77.6%; top: 108px; width: 19px; height: 17px; animation: twinkle 3.6s ease-in-out infinite; }
+.hero .deco--star-b { left: 96.4%; top: 106px; width: 23px; height: 21px; animation: twinkle 4.4s ease-in-out -1.2s infinite; }
+.hero .deco--star-c { left: 83.1%; top: 152px; width: 11px; height: 10px; animation: twinkle 3.2s ease-in-out -2s infinite; }
+
+.hero--home .deco--star-a { left: 47.9%; top: 103px; }
+.hero--home .deco--star-b { left: 94.8%; top: 100px; }
+.hero--home .deco--star-c { left: 44.6%; top: auto; bottom: 74px; }
+.hero--home .deco--plane  { left: 60.1%; top: 118px; animation: drift 7s ease-in-out infinite; }
+
+.page-decor .deco {
+  z-index: 0;
+}
+.page-decor .deco-1 { right: 2.2%; top: 11%; width: 23px; height: 21px; animation: twinkle 5s ease-in-out infinite; }
+.page-decor .deco-2 { left: 1.6%; top: 58%; width: 18px; height: 16px; animation: floaty 6s ease-in-out infinite; }
+.page-decor .deco-3 { right: 1.8%; top: 78%; width: 20px; height: 18px; animation: floaty 7s ease-in-out -2s infinite; }
+.page-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.72; transform: scale(1.18) rotate(10deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(12px, -10px) rotate(3deg); }
+}
+
+/* ==========================================================================
+   Tombol
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 28px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn--primary {
+  background: var(--blue);
+  color: #fff;
+}
+.btn--primary:hover {
+  background: var(--blue-700);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(47, 123, 229, 0.35);
+}
+.btn--lg {
+  min-height: 46px;
+  min-width: 190px;
+  padding: 0 40px;
+  font-size: 15px;
+}
+.btn--sm {
+  min-height: 33px;
+  padding: 0 20px;
+  font-size: 13px;
+}
+.btn--outline {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.btn--outline:hover {
+  background: var(--blue);
+  color: #fff;
+}
+.btn--danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+.btn--danger:hover {
+  background: var(--red);
+  color: #fff;
+}
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.facility-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(11, 42, 91, 0.08);
+  color: var(--navy);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.facility-card:hover,
+.facility-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(11, 42, 91, 0.15);
+}
+.facility-card__image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.8;
+  background: #e8f2ff;
+}
+.facility-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.facility-card__copy {
+  display: grid;
+  gap: 7px;
+  padding: 18px 20px 20px;
+}
+.facility-card__copy strong {
+  font-size: 17px;
+}
+.facility-card__copy > span:not(.facility-card__more) {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.facility-card__more {
+  margin-top: 4px;
+  color: var(--blue-700);
+  font-size: 13px;
+  font-weight: 700;
+}
+.profile-links__item {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+}
+.profile-people .profile-person {
+  min-width: 0;
+  text-align: center;
+}
+.profile-person__photo {
+  width: 100%;
+  height: 220px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+.profile-person__photo--fallback {
+  object-fit: contain;
+  background: #e8f2ff;
+}
+.profile-person__role {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.profile-student {
+  width: min(100%, 360px);
+  margin-inline: auto;
+  text-align: center;
+}
+.profile-student__number {
+  color: var(--navy);
+  font-size: clamp(42px, 8vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.facility-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(24px, 5vw, 56px);
+  align-items: center;
+}
+.facility-detail__photo {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  max-height: 620px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #e8f2ff;
+}
+.facility-detail__photo img {
+  width: 100%;
+  max-height: 620px;
+  object-fit: contain;
+}
+.facility-detail__copy h2 {
+  margin: 8px 0 14px;
+  color: var(--navy);
+  font-size: clamp(24px, 4vw, 34px);
+}
+.facility-detail__copy > p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.facility-detail__capacity {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #e8f2ff;
+  color: var(--navy) !important;
+  font-weight: 700;
+}
+.detail-back {
+  margin-top: 32px;
+}
+@media (max-width: 760px) {
+  .facility-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

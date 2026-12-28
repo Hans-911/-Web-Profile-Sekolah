@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  position: relative;
+  flex: none;
+  margin-top: 0;
+  padding: 24px 0 24px;
+  color: #fff;
+  background: var(--forest);
+}
+.footer__wave {
+  position: absolute;
+  left: 0;
+  top: -20px;
+  width: 100%;
+  height: 21px;
+}
+.footer__wave path {
+  fill: var(--forest);
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px 180px;
+  align-items: start;
+}
+.footer__about {
+  margin-left: -4px;
+}
+.footer__brand {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--gold);
+}
+.footer__tagline {
+  margin-top: 6px;
+  max-width: 440px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.footer__title {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--gold);
+}
+.footer__list {
+  display: grid;
+  gap: 2px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.footer a {
+  transition: color 0.2s ease;
+}
+.footer__list a:hover,
+.footer__list a:focus-visible {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer__admin a {
+  font-weight: 700;
+  color: var(--gold);
+}
+.footer__copy {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ==========================================================================
+   Animasi muncul saat di-scroll
+   ========================================================================== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.grid > .reveal:nth-child(3n + 2) { transition-delay: 70ms; }
+.grid > .reveal:nth-child(3n + 3) { transition-delay: 140ms; }
+/* hover pada kartu yang sudah tampil tidak boleh tertunda */
+.card--link.is-in:hover { transition-delay: 0ms; }
+
+/* ==========================================================================
+   Halaman 404
+   ========================================================================== */
+.notfound {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 150px 0 40px;
+}
+.notfound__code {
+  font-size: clamp(72px, 16vw, 132px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue);
+}
+.notfound h1 {
+  margin-top: 8px;
+  font-size: 28px;
+  color: var(--navy);
+}
+.notfound p {
+  margin: 10px 0 24px;
+  max-width: 440px;
+  color: var(--ink);
+}
+

@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Halaman login
+   ========================================================================== */
+.hero--login {
+  padding: 168px 0 0;
+  min-height: 740px;
+  overflow: clip visible; /* kartu boleh menjorok ke bawah, melewati gelombang (seperti di desain) */
+}
+.main--spacer {
+  min-height: 120px;
+}
+.hero--login .hero__wave {
+  height: 54px;
+}
+.login-card {
+  position: relative;
+  z-index: 3;
+  width: min(500px, 100%);
+  margin: 0 auto;
+  padding: 36px 40px 36px;
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: 0 24px 56px rgba(4, 28, 66, 0.28);
+  animation: card-in 0.5s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.login-card__badge {
+  width: 64px;
+  height: auto;
+  margin: 0 auto 16px;
+}
+.login-card__title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--navy);
+}
+.login-card__sub {
+  margin: 6px auto 30px;
+  max-width: 340px;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--ink);
+}
+.login-card .input {
+  height: 52px;
+}
+.login-card .field {
+  margin-bottom: 20px;
+}
+.pw {
+  position: relative;
+}
+.pw .input {
+  padding-right: 52px;
+}
+.pw__toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  transform: translateY(-50%);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.pw__toggle:hover {
+  background: #eaf3ff;
+  color: var(--blue);
+}
+.pw__toggle svg {
+  width: 22px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.login-error {
+  min-height: 20px;
+  margin: 14px 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--red);
+}
+.login-error:empty {
+  min-height: 0;
+  margin: 0 0 14px;
+}
+.login-card .btn--primary {
+  min-height: 52px;
+  font-size: 14px;
+}
+.login-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  margin: 26px auto 0;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+.login-back:hover {
+  background: #eaf3ff;
+}
+.login-back svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.login-denied {
+  text-align: center;
+}
+.login-denied__text {
+  margin: 6px auto 0;
+  max-width: 340px;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--ink);
+}
+.login-denied .btn {
+  margin-top: 34px;
+  width: min(340px, 100%);
+  min-height: 56px;
+}
+.login-denied .login-error {
+  text-align: center;
+  margin: 26px 0 0;
+}
+.login-card.is-denied .login-back {
+  margin-top: 60px;
+}
+.shake {
+  animation: shake 0.4s ease;
+}
+@keyframes shake {
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+
+.login-kid {
+  position: absolute;
+  z-index: 2;
+  bottom: 40px;
+  height: auto;
+}
+.login-kid--boy {
+  left: calc(50% - 446px);
+  width: 110px;
+}
+.login-kid--girl {
+  left: calc(50% + 354px);
+  width: 104px;
+}
+.hero--login .deco--star-a { left: 9.6%; top: 219px; }
+.hero--login .deco--star-b { left: 89.6%; top: 200px; }
+

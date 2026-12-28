@@ -1,0 +1,2 @@
+ALTER TABLE `guru`
+  ADD COLUMN `jabatan` VARCHAR(40) NOT NULL DEFAULT '' AFTER `judul`;
